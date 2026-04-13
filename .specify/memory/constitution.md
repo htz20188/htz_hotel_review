@@ -1,50 +1,140 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+# 酒店评论系统 Constitution
 
-## Core Principles
+## 核心原则
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### 一、代码质量
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+**1.1 代码规范**
+- 所有代码必须使用 ESLint 和 Prettier 进行格式化
+- TypeScript 类型覆盖率达到 100%，禁用 `any` 类型（除非有明确注释说明原因）
+- 函数和变量命名使用中文拼音或英文，保持项目一致性
+- 单个函数不超过 50 行，复杂逻辑必须拆分
+- 圈复杂度不超过 10
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+**1.2 代码组织**
+- 文件结构遵循功能模块分组（features/、components/、utils/、hooks/）
+- 组件使用组合优于继承
+- 状态管理优先使用 React 内置机制，必要时引入 Zustand 或 Context API
+- API 请求统一封装在 services 层
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+**1.3 文档要求**
+- 公共 API 必须包含 JSDoc 注释
+- 复杂业务逻辑必须添加行内注释说明
+- README.md 使用中文编写，包含项目说明、安装步骤、使用方法
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### 二、测试标准
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+**2.1 测试优先（不可协商）**
+- 新功能开发前必须先编写测试用例
+- 测试用例必须经用户审核通过后，才能开始实现功能
+- 严格遵循红-绿-重构（Red-Green-Refactor）循环
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+**2.2 单元测试**
+- 核心业务逻辑单元测试覆盖率不低于 80%
+- 工具函数覆盖率要求 100%
+- 使用 Jest 和 React Testing Library
+- 测试文件命名：`*.test.ts` 或 `*.test.tsx`
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+**2.3 集成测试**
+- 以下场景必须编写集成测试：
+  - 数据库操作相关功能
+  - API 接口契约测试
+  - 跨服务通信
+  - 共享数据模型变更
+  - 用户认证和授权流程
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+**2.4 E2E 测试**
+- 关键用户路径必须包含端到端测试
+- 使用 Playwright 进行 E2E 测试
+- 至少覆盖：用户注册/登录、评论提交、评论查看、管理员操作
 
-## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
+### 三、用户体验一致性
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+**3.1 视觉规范**
+- 使用统一的 Design System 或 UI 组件库
+- 颜色、字体、间距等设计令牌（Design Tokens）集中管理
+- 响应式设计支持：移动端（375px+）、平板（768px+）、桌面（1024px+）
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**3.2 交互规范**
+- 加载状态必须有明确的视觉反馈
+- 错误提示必须包含可操作的建议
+- 所有异步操作超过 500ms 必须显示加载指示器
+- 表单验证实时反馈，提交时再次验证
+
+**3.3 可访问性**
+- 遵循 WCAG 2.1 AA 标准
+- 所有交互元素支持键盘导航
+- 图片必须包含 alt 文本
+- 颜色对比度至少 4.5:1
+
+**3.4 内容规范**
+- 所有用户可见文本使用中文
+- 日期、数字、货币格式符合中文习惯
+- 错误消息清晰、友好、可操作
+
+### 四、性能需求
+
+**4.1 加载性能**
+- 首次内容绘制（FCP）< 1.5 秒
+- 最大内容绘制（LCP）< 2.5 秒
+- 首次输入延迟（FID）< 100 毫秒
+- 累积布局偏移（CLS）< 0.1
+
+**4.2 代码优化**
+- 使用 Next.js 的动态导入和代码分割
+- 图片优化：使用 Next.js Image 组件，支持 WebP 格式
+- 首屏 JS 大小 < 200KB（gzip 后）
+- 启用 React Server Components 优化服务端渲染
+
+**4.3 数据缓存**
+- API 响应必须设置适当的缓存策略
+- 静态资源使用 CDN 分发
+- 实现 Service Worker 离线缓存
+
+**4.4 监控要求**
+- 使用结构化日志记录关键操作
+- 错误必须上报至错误追踪系统（如 Sentry）
+- 性能指标实时监控和告警
+
+## 技术栈要求
+
+- 前端框架：Next.js 14+（App Router）
+- 语言：TypeScript
+- 样式方案：Tailwind CSS 或 CSS Modules
+- 状态管理：Zustand 或 React Context
+- 测试工具：Jest、React Testing Library、Playwright
+- 代码质量工具：ESLint、Prettier、TypeScript
+
+## 开发流程
+
+### 代码审查
+- 所有代码变更必须经过至少一人审查
+- 审查重点：代码质量、测试覆盖、性能影响
+- 审查通过后才能合并到主分支
+
+### 质量门禁
+- CI 流水线必须通过：ESLint 检查、类型检查、单元测试
+- 代码覆盖率低于阈值自动阻断合并
+- 性能回归测试失败必须修复
+
+### 分支策略
+- 主分支（main）始终保持可部署状态
+- 功能分支从 main 分支创建，命名规范：`feature/描述`
+- 修复分支命名规范：`fix/描述`
+
+## 治理规则
+
+**宪法效力**
+- 本宪法优先于所有其他开发实践和规范
+- 任何与本宪法冲突的规范以本宪法为准
+
+**修订流程**
+- 宪法修订需要文档记录、团队审批、迁移计划
+- 修订必须更新版本号和修订日期
+
+**合规要求**
+- 所有 PR 和代码审查必须验证宪法合规性
+- 引入复杂度必须有充分理由
+- 运行时开发指导请参考项目 CLAUDE.md 文件
+
+**Version**: 1.0.0 | **Ratified**: 2026-04-13 | **Last Amended**: 2026-04-13
